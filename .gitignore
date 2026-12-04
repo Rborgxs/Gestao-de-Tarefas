@@ -4,9 +4,11 @@ obj/
 *.user
 *.suo
 *.log
+*.txt
 appsettings.Development.json
 appsettings.Production.json
 secrets.json
+evidências/
 .env
 .vscode/
 .idea/
