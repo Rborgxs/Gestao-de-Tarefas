@@ -1,7 +1,7 @@
-# Sistema de Gestão de Tarefas
+ <h1 align="center">Sistema de Gestão de Tarefas</h1>
 
 <p align="center">
-  **Documentação da Arquitetura**
+  <strong>Documentação da Arquitetura</strong>
 </p>
 
 <p align="center">
@@ -9,35 +9,16 @@
 </p>
 
 <p align="center">
-  ![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white)
-  ![C#](https://img.shields.io/badge/C%23-Backend-239120?logo=csharp&logoColor=white)
-  ![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?logo=mysql&logoColor=white)
-  ![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?logo=bootstrap&logoColor=white)
+  <img src="https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white" alt=".NET 10">
+  <img src="https://img.shields.io/badge/C%23-Backend-239120?logo=csharp&logoColor=white" alt="C#">
+  <img src="https://img.shields.io/badge/MySQL-Database-4479A1?logo=mysql&logoColor=white" alt="MySQL">
+  <img src="https://img.shields.io/badge/Bootstrap-5-7952B3?logo=bootstrap&logoColor=white" alt="Bootstrap 5">
 </p>
 
 <p align="center">
   **Autor:** Ronyel Borges  
-  **Repositório:** [Rborgxs/Sistema-de-Gestao-de-Tarefas](https://github.com/Rborgxs/Sistema-de-Gestao-de-Tarefas)
+  **Repositório:** <a href="https://github.com/Rborgxs/Sistema-de-Gestao-de-Tarefas">Rborgxs/Sistema-de-Gestao-de-Tarefas</a>
 </p>
-
----
-
-## Sumário
-
-- [1. Visão geral](#1-visão-geral)
-- [2. Visão arquitetural](#2-visão-arquitetural)
-- [3. Organização do back-end](#3-organização-do-back-end)
-  - [3.1. Camada de apresentação](#31-camada-de-apresentação-da-api)
-  - [3.2. Contratos e validação](#32-contratos-e-validação)
-  - [3.3. Regras de negócio](#33-regras-de-negócio)
-  - [3.4. Persistência](#34-persistência)
-- [4. Modelo de dados](#4-modelo-de-dados)
-- [5. Autenticação e autorização](#5-autenticação-e-autorização)
-- [6. Interface web e integração](#6-interface-web-e-integração)
-- [7. Respostas HTTP e tratamento de erros](#7-respostas-http-e-tratamento-de-erros)
-- [8. Segurança e proteção de configurações](#8-segurança-e-proteção-de-configurações)
-- [9. Documentação e testes](#9-documentação-e-testes)
-- [10. Tecnologias utilizadas](#10-tecnologias-utilizadas)
 
 ---
 
@@ -343,7 +324,7 @@ A coleção inclui testes associados às respostas, mas a presença dos arquivos
 ---
 
 <p align="center">
-  Desenvolvido por **Ronyel Borges**
+  Desenvolvido por <strong>Ronyel Borges</strong>
 </p>
 
 <p align="center">
