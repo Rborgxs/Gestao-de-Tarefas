@@ -1,8 +1,4 @@
- <h1 align="center">Sistema de Gestão de Tarefas</h1>
-
-<p align="center">
-  <strong>Documentação da Arquitetura</strong>
-</p>
+<h1 align="center">Sistema de Gestão de Tarefas</h1>
 
 <p align="center">
   Uma aplicação web para gerenciamento de tarefas e categorias, desenvolvida com ASP.NET Core, Entity Framework Core e JavaScript.
@@ -13,11 +9,6 @@
   <img src="https://img.shields.io/badge/C%23-Backend-239120?logo=csharp&logoColor=white" alt="C#">
   <img src="https://img.shields.io/badge/MySQL-Database-4479A1?logo=mysql&logoColor=white" alt="MySQL">
   <img src="https://img.shields.io/badge/Bootstrap-5-7952B3?logo=bootstrap&logoColor=white" alt="Bootstrap 5">
-</p>
-
-<p align="center">
-  **Autor:** Ronyel Borges  
-  **Repositório:** <a href="https://github.com/Rborgxs/Sistema-de-Gestao-de-Tarefas">Rborgxs/Sistema-de-Gestao-de-Tarefas</a>
 </p>
 
 ---
@@ -306,7 +297,7 @@ A configuração inclui o esquema Bearer para representar a autenticação JWT d
 
 ### Postman
 
-A pasta `postman/` contém uma coleção de requisições e um ambiente local para apoiar a verificação dos fluxos da API.
+A pasta `evidencias/` contém uma coleção de requisições e um ambiente local para apoiar a verificação dos fluxos da API.
 
 A coleção inclui testes associados às respostas, mas a presença dos arquivos não substitui a execução e a conferência dos resultados em um ambiente funcional.
 
