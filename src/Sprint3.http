@@ -1,0 +1,29 @@
+@Sprint3_HostAddress = http://localhost:5168
+@token =
+
+POST {{Sprint3_HostAddress}}/api/usuarios
+Content-Type: application/json
+
+{
+  "nome": "Maria Silva",
+  "email": "maria@email.com",
+  "senha": "Senha@123"
+}
+
+###
+
+POST {{Sprint3_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "maria@email.com",
+  "senha": "Senha@123"
+}
+
+###
+
+GET {{Sprint3_HostAddress}}/api/tarefas
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###

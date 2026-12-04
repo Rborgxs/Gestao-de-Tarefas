@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestão de Tarefas</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/estilo.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+  <nav class="navbar navbar-expand-md navbar-dark bg-primary">
+    <div class="container">
+      <span class="navbar-brand fw-bold">Gestão de Tarefas</span>
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link active" href="#" data-secao="dashboard">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" data-secao="tarefas">Tarefas</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" data-secao="categorias">Categorias</a></li>
+        </ul>
+        <span class="navbar-text me-3" id="nome-usuario"></span>
+        <button class="btn btn-outline-light btn-sm" id="btn-sair">Sair</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <div id="alerta"></div>
+
+    <section id="secao-dashboard">
+      <h2 class="h4 mb-3">Resumo</h2>
+      <div class="row g-3 mb-4" id="cartoes-resumo"></div>
+
+      <div class="row g-3">
+        <div class="col-lg-6">
+          <div class="card h-100"><div class="card-header fw-semibold text-danger">Tarefas atrasadas</div>
+            <ul class="list-group list-group-flush" id="lista-atrasadas"></ul></div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card h-100"><div class="card-header fw-semibold text-warning-emphasis">Vencimento próximo (7 dias)</div>
+            <ul class="list-group list-group-flush" id="lista-proximas"></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="secao-tarefas" class="d-none">
+      <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+        <h2 class="h4 mb-0">Tarefas</h2>
+        <button class="btn btn-primary" id="btn-nova-tarefa">+ Nova tarefa</button>
+      </div>
+
+      <form class="card card-body mb-3" id="form-filtros">
+        <div class="row g-2">
+          <div class="col-md-3"><input class="form-control" id="f-titulo" placeholder="Pesquisar por título"></div>
+          <div class="col-md-2"><select class="form-select" id="f-status"><option value="">Status (todos)</option></select></div>
+          <div class="col-md-2"><select class="form-select" id="f-prioridade"><option value="">Prioridade (todas)</option></select></div>
+          <div class="col-md-2"><select class="form-select" id="f-categoria"><option value="">Categoria (todas)</option></select></div>
+          <div class="col-md-3">
+            <select class="form-select" id="f-atalho">
+              <option value="">Sem atalho</option>
+              <option value="atrasadas">Somente atrasadas</option>
+              <option value="vencimento-proximo">Vencimento próximo</option>
+            </select>
+          </div>
+        </div>
+        <div class="mt-2"><button class="btn btn-outline-primary btn-sm" type="submit">Filtrar</button>
+          <button class="btn btn-link btn-sm" type="button" id="btn-limpar-filtros">Limpar</button></div>
+      </form>
+
+      <div class="table-responsive card">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr><th>Título</th><th>Categoria</th><th>Prioridade</th><th>Status</th><th>Vencimento</th><th class="text-end">Ações</th></tr>
+          </thead>
+          <tbody id="tabela-tarefas"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="secao-categorias" class="d-none">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h4 mb-0">Categorias</h2>
+        <button class="btn btn-primary" id="btn-nova-categoria">+ Nova categoria</button>
+      </div>
+      <div class="table-responsive card">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light"><tr><th>Nome</th><th>Código</th><th>Descrição</th><th>Situação</th><th class="text-end">Ações</th></tr></thead>
+          <tbody id="tabela-categorias"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal fade" id="modal-tarefa" tabindex="-1">
+    <div class="modal-dialog modal-lg"><form class="modal-content" id="form-tarefa" novalidate>
+      <div class="modal-header"><h5 class="modal-title" id="titulo-modal-tarefa">Nova tarefa</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div id="alerta-modal-tarefa"></div>
+        <input type="hidden" id="t-id">
+        <div class="mb-3"><label class="form-label">Título *</label><input class="form-control" id="t-titulo" maxlength="150" required></div>
+        <div class="mb-3"><label class="form-label">Descrição</label><textarea class="form-control" id="t-descricao" rows="3" maxlength="2000"></textarea></div>
+        <div class="row g-3">
+          <div class="col-md-4"><label class="form-label">Categoria *</label><select class="form-select" id="t-categoria" required></select></div>
+          <div class="col-md-4"><label class="form-label">Prioridade *</label><select class="form-select" id="t-prioridade"></select></div>
+          <div class="col-md-4" id="grupo-status"><label class="form-label">Status</label><select class="form-select" id="t-status"></select></div>
+          <div class="col-md-6"><label class="form-label">Início</label><input type="datetime-local" class="form-control" id="t-inicio"></div>
+          <div class="col-md-6"><label class="form-label">Vencimento</label><input type="datetime-local" class="form-control" id="t-vencimento"></div>
+        </div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Salvar</button></div>
+    </form></div>
+  </div>
+
+  <div class="modal fade" id="modal-detalhe" tabindex="-1">
+    <div class="modal-dialog"><div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Detalhes da tarefa</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body" id="corpo-detalhe"></div>
+    </div></div>
+  </div>
+
+  <div class="modal fade" id="modal-categoria" tabindex="-1">
+    <div class="modal-dialog"><form class="modal-content" id="form-categoria" novalidate>
+      <div class="modal-header"><h5 class="modal-title" id="titulo-modal-categoria">Nova categoria</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div id="alerta-modal-categoria"></div>
+        <input type="hidden" id="c-id">
+        <div class="mb-3"><label class="form-label">Nome *</label><input class="form-control" id="c-nome" maxlength="100" required></div>
+        <div class="mb-3"><label class="form-label">Código *</label><input class="form-control" id="c-codigo" maxlength="30" required>
+          <div class="form-text">Único. Letras, números, hífen e sublinhado.</div></div>
+        <div class="mb-3"><label class="form-label">Descrição</label><input class="form-control" id="c-descricao" maxlength="500"></div>
+        <div class="mb-3"><label class="form-label">Cor</label><input type="color" class="form-control form-control-color" id="c-cor" value="#0d6efd"></div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Salvar</button></div>
+    </form></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
